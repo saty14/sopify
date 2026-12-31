@@ -1,1 +1,400 @@
 
+{% schema %}
+{
+  "name": "Add to Cart Upsell Popup",
+  "target": "body",
+  "settings": [
+   
+    {
+      "type": "range",
+      "id": "popup_time",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "unit": "min",
+      "label": "Popup time duration",
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Popup Heading",
+      "default": "Special Offer Just For You!"
+    },
+    {
+      "type": "text",
+      "id": "timer_label",
+      "label": "Timer label",
+      "default": "Hurry! Offer expires in:"
+    },
+    {
+      "type": "text",
+      "id": "expired_text",
+      "label": "Timer expired text",
+      "default": "⏰ Offer Expired!"
+    },
+    {
+      "type": "textarea",
+      "id": "tagline",
+      "label": "Short offer description (optional)",
+      "info": "Shown under the price. Leave empty to hide."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show upsell product description",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "description_words",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "label": "Description length (words)",
+      "default": 30
+    },
+    {
+      "type": "text",
+      "id": "skip_text",
+      "label": "Decline button text",
+      "default": "No Thanks, Add Only My Item"
+    },
+    {
+      "type": "text",
+      "id": "upsell_add_btn_text",
+      "label": "Upsell Add button text",
+      "default": "Add With Upsell Product and Offer"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "side", "label": "Image left, details right" },
+        { "value": "stacked", "label": "Stacked (image on top)" }
+      ],
+      "default": "side"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image shape",
+      "options": [
+        { "value": "1 / 1", "label": "Square" },
+        { "value": "4 / 5", "label": "Portrait" },
+        { "value": "4 / 3", "label": "Landscape" }
+      ],
+      "default": "1 / 1"
+    },
+    {
+      "type": "select",
+      "id": "skip_style",
+      "label": "Decline button style",
+      "options": [
+        { "value": "link", "label": "Plain text link" },
+        { "value": "button", "label": "Outlined button" }
+      ],
+      "default": "link"
+    },
+    {
+      "type": "range",
+      "id": "modal_width",
+      "min": 400,
+      "max": 900,
+      "step": 10,
+      "unit": "px",
+      "label": "Popup max width",
+      "default": 720
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Popup corner radius",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "button_radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Button corner radius",
+      "default": 50
+    },
+    {
+      "type": "checkbox",
+      "id": "show_timer",
+      "label": "Show countdown banner",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_thumbs",
+      "label": "Show image thumbnails and arrows",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_close",
+      "label": "Show close (X) button",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Popup background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Muted text (old price, decline link)",
+      "default": "#6b7280"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent (product title, arrows, active thumbnail)",
+      "default": "#e0525f"
+    },
+    {
+      "type": "color",
+      "id": "banner_bg",
+      "label": "Countdown banner background",
+      "default": "#fdeff0"
+    },
+    {
+      "type": "color",
+      "id": "timer_color",
+      "label": "Countdown numbers",
+      "default": "#e63946"
+    },
+    {
+      "type": "color",
+      "id": "savings_color",
+      "label": "Savings / discount text",
+      "default": "#16a34a"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Main button background",
+      "default": "#22c55e"
+    },
+    {
+      "type": "color",
+      "id": "button_text",
+      "label": "Main button text",
+      "default": "#111111"
+    }
+    
+
+  ]
+}
+{% endschema %}
+
+{% assign resolved_upsell = product.metafields.custom.usell.value %}
+{% assign descount_upsell = product.metafields.custom.upsell_discount.value %}
+{% assign upsell_title = product.metafields.custom.upsell_title.value %}
+{% assign upsell_description = product.metafields.custom.upsell_description.value %}
+{% if resolved_upsell == blank %}
+  {% assign resolved_upsell = block.settings.upsell_product %}
+  {% assign descount_upsell = block.settings.discount_percent %}
+{% endif %}
+{% if descount_upsell == blank %}
+  {% assign descount_upsell = block.settings.discount_percent %}
+{% endif %}
+{% if upsell_title == blank %}
+  {% assign upsell_title = block.settings.heading %}
+{% endif %}
+  {% assign upsel_add_text = block.settings.upsell_add_btn_text %}
+
+
+<script id="current-product-upsell-json" type="application/json">
+{
+  "productVariantIds": [{% for v in product.variants %}{{ v.id }}{% unless forloop.last %},{% endunless %}{% endfor %}],
+  "upsell": {% if product != blank and resolved_upsell != blank and resolved_upsell.id != product.id %}{
+    "title": {{ resolved_upsell.title | json }},
+    "upseltitle": {{ upsell_title |  json }},
+    "upselldescription": {{ upsell_description |  json }},
+    "description": {{ resolved_upsell.description | strip_html | strip_newlines | strip | truncatewords: block.settings.description_words | json }},
+    "discountPercent": {{ descount_upsell | default: 10 | plus: 0 }},
+    "image": {% if resolved_upsell.featured_image %}{{ resolved_upsell.featured_image | image_url: width: 240 | json }}{% else %}""{% endif %},
+    "images": [
+        {% for img in resolved_upsell.images limit: 8 %}
+        {
+          "src": {{ img | image_url: width: 600 | json }},
+            "thumb": {{ img | image_url: width: 100 | json }}
+          }{% unless forloop.last %},{% endunless %}
+          {% endfor %}
+          ],
+    "variants": [
+      {% for v in resolved_upsell.variants %}
+      {
+        "id": {{ v.id }},
+        "title": {{ v.title | json }},
+        "priceCents": {{ v.price }},
+        "availableForSale": {{ v.available | json }},
+        "image": {% if v.image %}{{ v.image | image_url: width: 240 | json }}{% else %}""{% endif %}
+      }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  }{% else %}null{% endif %}
+}
+</script>
+
+<style>
+  #custom-upsell-modal[hidden] { display: none !important; }
+  #custom-upsell-modal { z-index: 2147483000; }
+</style>
+
+<div
+  id="custom-upsell-modal"
+  class="upsell-modal-backdrop"
+  hidden
+  data-current-product-handle="{{ product.handle | default: '' }}"
+  data-discount-percent="{{ descount_upsell }}"
+  data-upsell-add-text="{{ upsel_add_text }}"
+  data-popup-time="{{ block.settings.popup_time }}"
+  data-currency="{{ cart.currency.iso_code }}"
+  style="
+    --upsell-card-bg: {{ block.settings.card_bg }};
+    --upsell-text: {{ block.settings.text_color }};
+    --upsell-muted: {{ block.settings.muted_color }};
+    --upsell-accent: {{ block.settings.accent_color }};
+    --upsell-banner-bg: {{ block.settings.banner_bg }};
+    --upsell-timer: {{ block.settings.timer_color }};
+    --upsell-savings: {{ block.settings.savings_color }};
+    --upsell-btn-bg: {{ block.settings.button_bg }};
+    --upsell-btn-text: {{ block.settings.button_text }};
+    --upsell-width: {{ block.settings.modal_width }}px;
+    --upsell-radius: {{ block.settings.card_radius }}px;
+    --upsell-btn-radius: {{ block.settings.button_radius }}px;
+    --upsell-img-ratio: {{ block.settings.image_ratio }};
+  "
+>
+  <div
+    class="upsell-modal-card"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="upsell-modal-title"
+    data-layout="{{ block.settings.layout }}"
+    data-skip-style="{{ block.settings.skip_style }}"
+    data-show-timer="{{ block.settings.show_timer }}"
+    data-show-thumbs="{{ block.settings.show_thumbs }}"
+    data-show-description="{{ block.settings.show_description }}"
+    data-show-close="{{ block.settings.show_close }}"
+  >
+    <button type="button" id="upsell-close-btn" class="upsell-close-btn" aria-label="Close popup">&times;</button>
+
+    <h3 id="upsell-modal-title" class="upsell-title">{{ upsell_title }}</h3>
+
+    <div class="limited-offer-timer">
+      <p class="offer-subheading">{{ block.settings.timer_label }}</p>
+      <div id="popup-countdown">05:00</div>
+      <p id="popup-expired" style="display:none;">
+        {{ block.settings.expired_text }}
+      </p>
+    </div>
+
+    <div class="upsell-layout">
+      <div class="upsell-gallery">
+        <div class="upsell-main-wrap">
+          <img
+            id="upsell-product-img"
+            src=""
+            alt=""
+            width="120"
+            height="120"
+            hidden
+          >
+          <button type="button" class="upsell-arrow upsell-arrow-prev" aria-label="Previous image">&#8249;</button>
+          <button type="button" class="upsell-arrow upsell-arrow-next" aria-label="Next image">&#8250;</button>
+        </div>
+        <div id="upsell-thumbs" class="upsell-thumbs" hidden></div>
+      </div> 
+
+      <div class="upsell-details">
+        <div class="upsell-product-info">
+          <p id="upsell-product-title" class="upsell-product-title"></p>
+          <p class="upsell-price-row">
+            <span id="upsell-discounted-price" class="upsell-new-price"></span>
+            <s id="upsell-original-price" class="upsell-original-price"></s>
+          </p>
+          <span class="upsell-badge" id="upsell-badge">{{ descount_upsell }}% OFF</span>
+
+          <p id="upsell-description" class="upsell-description" hidden></p>
+
+          {% if block.settings.tagline != blank %}
+            <p class="upsell-tagline">{{ block.settings.tagline | escape | newline_to_br }}</p>
+          {% endif %}
+          <p class="upsell-tagline" id="upsell-persnol-discription">{{upsell_description}}</p>
+
+          <div id="upsell-variant-wrapper" class="upsell-variant-wrapper" hidden>
+            <label for="upsell-variant-select" class="upsell-variant-label">Select Option</label>
+            <select id="upsell-variant-select" class="upsell-variant-select"></select>
+          </div>
+        </div>
+
+        <div class="upsell-actions">
+          <button type="button" id="upsell-add-both-btn" class="upsell-btn-primary">
+           {{ block.settings.upsell_add_btn_text }}
+          </button>
+          <button type="button" id="upsell-skip-btn" class="upsell-btn-secondary">
+            {{ block.settings.skip_text }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{%- comment -%}
+  Design-only helper: image arrows just click the existing thumbnails,
+  so the main popup JS is untouched.
+{%- endcomment -%}
+<script>
+  (function () {
+    if (window.__upsellArrowsLoaded) return;
+    window.__upsellArrowsLoaded = true;
+    document.addEventListener('click', function (e) {
+      var arrow = e.target instanceof Element && e.target.closest('.upsell-arrow');
+      if (!arrow) return;
+      var thumbs = Array.prototype.slice.call(document.querySelectorAll('#upsell-thumbs .upsell-thumb'));
+      if (thumbs.length < 2) return;
+      var current = thumbs.findIndex(function (t) { return t.classList.contains('is-active'); });
+      if (current < 0) current = 0;
+      var step = arrow.classList.contains('upsell-arrow-next') ? 1 : -1;
+      var next = thumbs[(current + step + thumbs.length) % thumbs.length];
+      next.click();
+      if (next.scrollIntoView) next.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    });
+  })();
+</script>
+
+<link rel="stylesheet" href="{{ 'upsell-popup.css' | asset_url }}">
+<script src="{{ 'upsell-popup.js' | asset_url }}" defer></script>
