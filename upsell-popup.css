@@ -1,0 +1,366 @@
+/* ===== Upsell popup — design only (colors/sizes come from theme editor settings) ===== */
+
+#custom-upsell-modal.upsell-modal-backdrop[hidden] {
+  display: none;
+}
+
+#custom-upsell-modal.upsell-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  padding: 16px;
+  font-family: inherit;
+}
+
+#custom-upsell-modal .upsell-modal-card {
+  position: relative;
+  background: var(--upsell-card-bg, #fff);
+  color: var(--upsell-text, #111);
+  width: 100%;
+  max-width: var(--upsell-width, 720px);
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: var(--upsell-radius, 16px);
+  padding: 0;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+  box-sizing: border-box;
+}
+
+/* ---------- Close + heading ---------- */
+
+#custom-upsell-modal .upsell-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  border: none;
+  background: transparent;
+  color: var(--upsell-muted, #6b7280);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 3;
+}
+#custom-upsell-modal .upsell-modal-card[data-show-close="false"] .upsell-close-btn {
+  display: none;
+}
+
+#custom-upsell-modal .upsell-title {
+  margin: 0;
+  padding: 18px 48px 16px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--upsell-text, #111);
+}
+
+/* ---------- Countdown banner ---------- */
+
+#custom-upsell-modal .limited-offer-timer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 16px;
+  background: var(--upsell-banner-bg, #fdeff0);
+  text-align: center;
+}
+#custom-upsell-modal .upsell-modal-card[data-show-timer="false"] .limited-offer-timer {
+  display: none;
+}
+
+#custom-upsell-modal .offer-subheading {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+#custom-upsell-modal #popup-countdown {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--upsell-timer, #e63946);
+}
+
+#custom-upsell-modal #popup-expired {
+  margin: 0;
+  font-weight: 700;
+  color: var(--upsell-timer, #e63946);
+}
+
+/* hide the label once the timer has expired */
+#custom-upsell-modal .limited-offer-timer:has(#popup-expired[style*="block"]) .offer-subheading {
+  display: none;
+}
+
+/* ---------- Layout ---------- */
+
+#custom-upsell-modal .upsell-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  padding: 20px 24px 24px;
+}
+#custom-upsell-modal .upsell-modal-card[data-layout="stacked"] .upsell-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ---------- Gallery ---------- */
+
+#custom-upsell-modal .upsell-gallery {
+  min-width: 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 8px;
+  align-self: start;
+}
+
+#custom-upsell-modal .upsell-main-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--upsell-img-ratio, 1 / 1);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f3f4f6;
+}
+
+#custom-upsell-modal #upsell-product-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+#custom-upsell-modal #upsell-product-img[hidden] {
+  display: none;
+}
+
+#custom-upsell-modal .upsell-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  padding: 0 0 3px;
+  border: none;
+  border-radius: 50%;
+  background: var(--upsell-accent, #e0525f);
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+#custom-upsell-modal .upsell-arrow-prev { left: 8px; }
+#custom-upsell-modal .upsell-arrow-next { right: 8px; }
+
+/* no arrows when there is only one image, or thumbs are turned off */
+#custom-upsell-modal .upsell-gallery:has(.upsell-thumbs[hidden]) .upsell-arrow,
+#custom-upsell-modal .upsell-modal-card[data-show-thumbs="false"] .upsell-arrow {
+  display: none;
+}
+
+#custom-upsell-modal .upsell-thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+#custom-upsell-modal .upsell-thumbs[hidden],
+#custom-upsell-modal .upsell-modal-card[data-show-thumbs="false"] .upsell-thumbs {
+  display: none;
+}
+
+#custom-upsell-modal .upsell-thumb {
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+  overflow: hidden;
+}
+#custom-upsell-modal .upsell-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+#custom-upsell-modal .upsell-thumb.is-active {
+  border-color: var(--upsell-accent, #e0525f);
+}
+
+/* ---------- Details ---------- */
+
+#custom-upsell-modal .upsell-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  min-width: 0;
+}
+
+#custom-upsell-modal .upsell-product-info {
+  flex: 1;
+  min-width: 0;
+}
+
+#custom-upsell-modal .upsell-product-title {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--upsell-accent, #e0525f);
+}
+
+#custom-upsell-modal .upsell-price-row {
+  margin: 0 0 4px;
+}
+
+#custom-upsell-modal .upsell-new-price {
+  font-size: 18px;
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+#custom-upsell-modal .upsell-original-price {
+  color: var(--upsell-muted, #6b7280);
+  font-size: 15px;
+}
+
+#custom-upsell-modal .upsell-badge {
+  display: inline-block;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  color: var(--upsell-savings, #16a34a);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+#custom-upsell-modal .upsell-description {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--upsell-text, #111);
+}
+#custom-upsell-modal .upsell-description[hidden],
+#custom-upsell-modal .upsell-modal-card[data-show-description="false"] .upsell-description {
+  display: none;
+}
+
+#custom-upsell-modal .upsell-tagline {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#custom-upsell-modal .upsell-variant-wrapper {
+  margin-top: 14px;
+}
+#custom-upsell-modal .upsell-variant-wrapper[hidden] {
+  display: none;
+}
+
+#custom-upsell-modal .upsell-variant-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--upsell-muted, #6b7280);
+}
+
+#custom-upsell-modal .upsell-variant-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: var(--upsell-card-bg, #fff);
+  color: var(--upsell-text, #111);
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+/* ---------- Buttons ---------- */
+
+#custom-upsell-modal .upsell-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#custom-upsell-modal .upsell-btn-primary {
+  width: 100%;
+  background: var(--upsell-btn-bg, #22c55e);
+  color: var(--upsell-btn-text, #111);
+  border: none;
+  padding: 14px 16px;
+  border-radius: var(--upsell-btn-radius, 50px);
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  box-sizing: border-box;
+}
+#custom-upsell-modal .upsell-btn-primary:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+#custom-upsell-modal .upsell-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* decline: plain link by default */
+#custom-upsell-modal .upsell-btn-secondary {
+  background: none;
+  border: none;
+  padding: 4px;
+  color: var(--upsell-muted, #6b7280);
+  font-size: 14px;
+  cursor: pointer;
+  text-align: center;
+}
+#custom-upsell-modal .upsell-btn-secondary:hover {
+  text-decoration: underline;
+}
+
+/* decline: outlined button option */
+#custom-upsell-modal .upsell-modal-card[data-skip-style="button"] .upsell-btn-secondary {
+  background: #f3f4f6;
+  color: var(--upsell-text, #111);
+  border: 1px solid #d1d5db;
+  padding: 12px 16px;
+  border-radius: var(--upsell-btn-radius, 50px);
+}
+#custom-upsell-modal .upsell-modal-card[data-skip-style="button"] .upsell-btn-secondary:hover {
+  text-decoration: none;
+  background: #e5e7eb;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 640px) {
+  #custom-upsell-modal .upsell-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px;
+  }
+  #custom-upsell-modal .upsell-title {
+    font-size: 18px;
+    padding: 16px 44px 12px;
+  }
+  #custom-upsell-modal .upsell-main-wrap {
+    max-height: 300px;
+  }
+}
